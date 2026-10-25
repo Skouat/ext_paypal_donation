@@ -46,15 +46,8 @@ $lang = array_merge($lang, [
 	'PPDE_DC_ENABLE_EXPLAIN'     => 'Si activée, la devise sera disponible dans la liste de sélection.',
 	'PPDE_DC_ISO_CODE'           => 'Code ISO 4217',
 	'PPDE_DC_ISO_CODE_EXPLAIN'   => 'Code alphabétique de la devise.<br>En savoir plus sur la norme ISO 4217… Consultez la <a href="https://www.phpbb.com/customise/db/extension/paypal_donation_extension/faq/1841" title="FAQ PayPal Donation">FAQ</a> de l’extension PayPal Donation (lien externe en anglais).',
-	'PPDE_DC_LOCALE_DEPRECATED'  => 'Cette option est désactivée car votre serveur est compatible avec l’extension PHP <code>intl</code>.',
 	'PPDE_DC_NAME'               => 'Nom de la devise',
 	'PPDE_DC_NAME_EXPLAIN'       => 'Exemple : Euro.',
-	'PPDE_DC_POSITION'           => 'Position du symbole',
-	'PPDE_DC_POSITION_EXPLAIN'   => 'Définit où le symbole de la devise sera positionné par rapport au montant affiché.<br>Exemple : <strong>$20</strong> ou <strong>15€</strong>.',
-	'PPDE_DC_POSITION_LEFT'      => 'À gauche',
-	'PPDE_DC_POSITION_RIGHT'     => 'À droite',
-	'PPDE_DC_SYMBOL'             => 'Symbole de la devise',
-	'PPDE_DC_SYMBOL_EXPLAIN'     => 'Inscrivez le symbole de la devise.<br>Exemple : <strong>€</strong> pour Euro.',
 ]);
 
 /**
@@ -75,7 +68,6 @@ $lang = array_merge($lang, [
 	'PPDE_CANNOT_DISABLE_DEFAULT_CURRENCY' => 'Vous ne pouvez pas désactiver la devise par défaut.',
 	'PPDE_DC_EMPTY_NAME'                   => 'Saisissez un nom de devise.',
 	'PPDE_DC_EMPTY_ISO_CODE'               => 'Saisissez un code ISO.',
-	'PPDE_DC_EMPTY_SYMBOL'                 => 'Saisissez un symbole.',
 	'PPDE_DC_EXISTS'                       => 'Cette devise existe déjà.',
 	'PPDE_DC_INVALID_HASH'                 => 'Le lien est corrompu. Le hachage n’est pas valide.',
 	'PPDE_DC_NO_CURRENCY'                  => 'Aucune devise n’a été trouvée.',
