@@ -46,15 +46,8 @@ $lang = array_merge($lang, [
 	'PPDE_DC_ENABLE_EXPLAIN'     => 'If enabled, the currency will be displayed in the dropbox.',
 	'PPDE_DC_ISO_CODE'           => 'ISO 4217 code',
 	'PPDE_DC_ISO_CODE_EXPLAIN'   => 'Alphabetic code of the currency.<br>For more information about ISO 4217, please refer to the PayPal Donation Extension <a href="https://www.phpbb.com/customise/db/extension/paypal_donation_extension/faq/1841" title="PayPal Donation Extension FAQ">FAQ</a> (external link).',
-	'PPDE_DC_LOCALE_DEPRECATED'  => 'This option is disabled because your server is compatible with PHP <code>intl</code> extension.',
 	'PPDE_DC_NAME'               => 'Currency name',
 	'PPDE_DC_NAME_EXPLAIN'       => 'Name of the currency.<br>(i.e. Euro).',
-	'PPDE_DC_POSITION'           => 'Position of the currency',
-	'PPDE_DC_POSITION_EXPLAIN'   => 'Define where the currency symbol will be positioned relative to the amount displayed.<br>eg: <strong>$20</strong> or <strong>15€</strong>.',
-	'PPDE_DC_POSITION_LEFT'      => 'Left',
-	'PPDE_DC_POSITION_RIGHT'     => 'Right',
-	'PPDE_DC_SYMBOL'             => 'Currency symbol',
-	'PPDE_DC_SYMBOL_EXPLAIN'     => 'Define the currency symbol.<br>eg: <strong>$</strong> for U.S. Dollar, <strong>€</strong> for Euro.',
 ]);
 
 /**
@@ -75,7 +68,6 @@ $lang = array_merge($lang, [
 	'PPDE_CANNOT_DISABLE_DEFAULT_CURRENCY' => 'You cannot disable the default currency.',
 	'PPDE_DC_EMPTY_NAME'                   => 'Enter a currency name.',
 	'PPDE_DC_EMPTY_ISO_CODE'               => 'Enter an ISO code.',
-	'PPDE_DC_EMPTY_SYMBOL'                 => 'Enter a symbol.',
 	'PPDE_DC_EXISTS'                       => 'This currency already exists.',
 	'PPDE_DC_INVALID_HASH'                 => 'The link is corrupted. The hash is invalid.',
 	'PPDE_DC_NO_CURRENCY'                  => 'No currency found.',

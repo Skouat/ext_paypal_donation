@@ -25,19 +25,6 @@
 			<dt><label for="currency_iso_code">{{ lang('PPDE_DC_ISO_CODE') ~ lang('COLON') }}</label><br><span>{{ lang('PPDE_DC_ISO_CODE_EXPLAIN') }}</span></dt>
 			<dd><input id="currency_iso_code" name="currency_iso_code" type="text" class="text medium" value="{{ CURRENCY_ISO_CODE }}"></dd>
 		</dl>
-		<dl>
-			<dt><label for="currency_symbol">{{ lang('PPDE_DC_SYMBOL') ~ lang('COLON') }}</label><br><span>{{ lang('PPDE_DC_SYMBOL_EXPLAIN') }}</span></dt>
-			<dd>
-				{% if CURRENCY_ISO_CODE %}<span id="currency_symbol">{{ CURRENCY_SYMBOL }}</span><br>{% endif %}
-				<span style="font-weight: bold">{{ lang('PPDE_DC_LOCALE_DEPRECATED') }}</span>
-			</dd>
-		</dl>
-		<dl>
-			<dt><label for="currency_on_left">{{ lang('PPDE_DC_POSITION') ~ lang('COLON') }}</label><br><span>{{ lang('PPDE_DC_POSITION_EXPLAIN') }}</span></dt>
-			<dd>
-				<span style="font-weight: bold">{{ lang('PPDE_DC_LOCALE_DEPRECATED') }}</span>
-			</dd>
-		</dl>
 		<hr>
 		<div id="itemoptions">
 			<dl>

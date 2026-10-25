@@ -153,8 +153,7 @@ class currency_controller extends admin_main
 		$errors = array_merge($errors,
 			$this->is_invalid_form('add_edit_' . $this->module_name, $this->submit_or_preview($this->submit)),
 			$this->is_empty_data($entity, 'name', '', $this->submit_or_preview($this->submit)),
-			$this->is_empty_data($entity, 'iso_code', '', $this->submit_or_preview($this->submit)),
-			$this->is_empty_data($entity, 'symbol', '', $this->submit_or_preview($this->submit))
+			$this->is_empty_data($entity, 'iso_code', '', $this->submit_or_preview($this->submit))
 		);
 
 		$this->submit_data($entity, $errors);
@@ -163,8 +162,6 @@ class currency_controller extends admin_main
 		$this->template->assign_vars([
 			'CURRENCY_NAME'     => $entity->get_name(),
 			'CURRENCY_ISO_CODE' => $entity->get_iso_code(),
-			'CURRENCY_SYMBOL'   => $entity->get_symbol(),
-			'CURRENCY_POSITION' => $entity->get_currency_position(),
 			'CURRENCY_ENABLE'   => $entity->get_currency_enable(),
 
 			'S_HIDDEN_FIELDS' => '<input type="hidden" name="' . $this->id_prefix_name . '_id" value="' . $entity->get_id() . '">',
