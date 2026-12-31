@@ -17,7 +17,7 @@ class v320_m4_update_schema extends \phpbb\db\migration\migration
 	 */
 	public static function depends_on()
 	{
-		return ['\skouat\ppde\migrations\v32x\v320_m2_update_schema'];
+		return ['\skouat\ppde\migrations\v32x\v320_m3_update_data'];
 	}
 
 	/**
