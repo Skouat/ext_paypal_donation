@@ -21,6 +21,7 @@ and the releases are listed in reverse chronological order.
 - Fix: Stop shipping the `composer/installers` plugin in the release package
 - Fix: Report disabled donations as unavailable instead of not authorised
 - Fix: Show server error messages on failed donation requests
+- Fix: Enforce migration order to prevent a missing configuration setting error on fresh install
 
 ## 4.0.3 - 2026-09-01
 - Fix: Property `auth` not found in overview_controller
