@@ -41,14 +41,15 @@ class transactions_execute_update_test extends \phpbb_test_case
 	{
 		$db = $this->createMock(\phpbb\db\driver\driver_interface::class);
 		$db->method('sql_query')->willReturn(false);
+		$sql_error = 'Data too long for column exchange_rate';
 		$db->method('get_sql_error_returned')->willReturn([
-			'message' => 'Data too long for column exchange_rate',
+			'message' => $sql_error,
 			'code'    => 1406,
 		]);
 
 		// RuntimeException (not transaction_exception) => webhook returns 500 => PayPal retries.
 		$this->expectException(\RuntimeException::class);
-		$this->expectExceptionMessage('PPDE UPDATE failed');
+		$this->expectExceptionMessage($sql_error);
 
 		$this->invoke($this->make_entity($db), 'UPDATE x');
 	}
