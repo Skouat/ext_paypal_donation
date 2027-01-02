@@ -139,22 +139,32 @@ class transactions extends main
 	/**
 	 * {@inheritdoc}
 	 *
-	 * A failed INSERT means the UNIQUE txn_id was concurrently recorded by the
-	 * other path; raise a transaction_exception so callers skip the post-actions.
+	 * Only an already recorded txn_id (concurrent recording by the other path) is a duplicate: it raises a
+	 * transaction_exception so callers skip the post-actions. The duplicate is confirmed by a SELECT rather than by
+	 * error codes, which differ per DBMS.
+	 *
+	 * NB: any other failure raises a RuntimeException so the webhook answers HTTP 500 and PayPal retries.
 	 *
 	 * @throws transaction_exception
+	 * @throws \RuntimeException
 	 */
 	protected function execute_insert($sql): void
 	{
 		$this->db->sql_return_on_error(true);
 		$result = $this->db->sql_query($sql);
+		$error  = $this->db->get_sql_error_returned();
 		$this->db->sql_return_on_error();
 
 		if ($result === false)
 		{
-			throw (new transaction_exception())->set_errors([
-				$this->language->lang('PPDE_DT_DUPLICATE_TXN'),
-			]);
+			if ($this->transaction_exists())
+			{
+				throw (new transaction_exception())->set_errors([
+					$this->language->lang('PPDE_DT_DUPLICATE_TXN'),
+				]);
+			}
+
+			throw new \RuntimeException((string) ($error['message'] ?? ''));
 		}
 	}
 
@@ -177,7 +187,7 @@ class transactions extends main
 
 		if ($result === false)
 		{
-			throw new \RuntimeException('PPDE UPDATE failed: ' . ($error['message'] ?? 'unknown'));
+			throw new \RuntimeException((string) ($error['message'] ?? ''));
 		}
 	}
 

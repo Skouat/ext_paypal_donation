@@ -65,6 +65,7 @@ $lang = array_merge($lang, [
 	'LOG_PPDE_DT_PURGED'               => '<strong>PayPal Donation : Purge du journal des transactions</strong>',
 	'LOG_PPDE_DT_UPDATED'              => '<strong>PayPal Donation : Transaction mise à jour</strong>',
 	'LOG_PPDE_MT_ADDED'                => '<strong>PayPal Donation : Transaction manuelle ajoutée</strong><br>» Donateur : %s',
+	'LOG_PPDE_MT_INSERT_FAILED'        => '<strong>PayPal Donation : Erreur d’enregistrement de la transaction manuelle</strong><br>» Transaction %1$s : %2$s',
 	'LOG_PPDE_PAYPAL_API_ERROR'        => '<strong>PayPal Donation : Erreur de l’API PayPal</strong><br>» %s',
 	'LOG_PPDE_PAYPAL_FEATURES_UPDATED' => '<strong>PayPal Donation : Configuration PayPal mise à jour</strong>',
 	'LOG_PPDE_REFUND_PROCESSED'        => '<strong>PayPal Donation : Remboursement traité</strong><br>» Remboursement %1$s (transaction %2$s)',
