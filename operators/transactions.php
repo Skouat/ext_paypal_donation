@@ -484,7 +484,9 @@ class transactions
 	/**
 	 * Prepare data array before sending it to $entity.
 	 *
-	 * @param array $data
+	 * Strings are normalized here, the single path to storage.
+	 *
+	 * @param array $data Transaction fields, raw or already escaped
 	 *
 	 * @return array
 	 * @access public
@@ -493,10 +495,16 @@ class transactions
 	{
 		$result = [];
 
-		foreach ($this->transaction_data_template() as $field => [$default, $type])
+		foreach ($this->transaction_data_template() as $field => [$default, $type, $length])
 		{
 			$value = array_key_exists($field, $data) ? $data[$field] : $default;
 			settype($value, $type);
+
+			if ($type === 'string')
+			{
+				$value = $this->normalize_stored_string($value, $length);
+			}
+
 			$result[$field] = $value;
 		}
 
