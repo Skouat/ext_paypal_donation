@@ -448,7 +448,8 @@ class transactions_controller extends admin_main
 			{
 				try
 				{
-					$this->ppde_actions->log_to_db($this->build_data_ary($transaction_data));
+					$data = $this->build_data_ary($transaction_data);
+					$this->ppde_actions->log_to_db($data);
 
 					$this->ppde_actions->set_transaction_data($transaction_data);
 					$this->ppde_actions->is_donor_is_member();
@@ -461,6 +462,12 @@ class transactions_controller extends admin_main
 				catch (transaction_exception $e)
 				{
 					$errors = $e->get_errors();
+				}
+				catch (\RuntimeException $e)
+				{
+					// The raw SQL error goes to the log only, never to the ACP page.
+					$this->log->add('critical', $this->user->data['user_id'], $this->user->ip, 'LOG_PPDE_MT_INSERT_FAILED', time(), [$data['txn_id'] ?? '', $e->getMessage()]);
+					$errors = [$this->language->lang('PPDE_MT_INSERT_FAILED')];
 				}
 			}
 		}

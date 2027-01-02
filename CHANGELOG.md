@@ -23,6 +23,7 @@ and the releases are listed in reverse chronological order.
 - Fix: Report disabled donations as unavailable instead of not authorised
 - Fix: Show server error messages on failed donation requests
 - Fix: Enforce migration order to prevent a missing configuration setting error on fresh install
+- Fix: Stop reporting every failed transaction insert as a duplicate
 
 ## 4.0.3 - 2026-09-01
 - Fix: Property `auth` not found in overview_controller
