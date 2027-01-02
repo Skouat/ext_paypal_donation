@@ -31,7 +31,7 @@ class webhook_verify_test extends \phpbb_test_case
 			'transmission_id'   => 'tid-123',
 			'transmission_time' => '2026-01-01T00:00:00Z',
 			'transmission_sig'  => base64_encode('signature'),
-			'cert_url'          => 'https://www.paypal.com/cert.pem',
+			'cert_url'          => 'https://api.paypal.com/v1/notifications/certs/CERT-360caa42-fca2a594-1d93a270',
 			'auth_algo'         => 'SHA256withRSA',
 		];
 	}
@@ -39,15 +39,24 @@ class webhook_verify_test extends \phpbb_test_case
 	public function cert_url_data()
 	{
 		return [
-			'apex paypal.com'   => ['https://api.paypal.com/cert.pem', true],
-			'www subdomain'     => ['https://www.paypal.com/cert.pem', true],
-			'sandbox subdomain' => ['https://www.sandbox.paypal.com/cert.pem', true],
-			'http not https'    => ['http://www.paypal.com/cert.pem', false],
-			'lookalike domain'  => ['https://paypal.com.evil.com/cert.pem', false],
-			'prefixed domain'   => ['https://evilpaypal.com/cert.pem', false],
-			'not paypal'        => ['https://example.com/cert.pem', false],
-			'empty string'      => ['', false],
-			'no scheme'         => ['www.paypal.com/cert.pem', false],
+			'apex paypal.com'           => ['https://paypal.com/v1/notifications/certs/CERT-1', true],
+			'api subdomain'             => ['https://api.paypal.com/v1/notifications/certs/CERT-1', true],
+			'sandbox subdomain'         => ['https://api.sandbox.paypal.com/v1/notifications/certs/CERT-1', true],
+			'http not https'            => ['http://api.paypal.com/v1/notifications/certs/CERT-1', false],
+			'lookalike domain'          => ['https://paypal.com.evil.com/v1/notifications/certs/CERT-1', false],
+			'prefixed domain'           => ['https://evilpaypal.com/v1/notifications/certs/CERT-1', false],
+			'not paypal'                => ['https://example.com/v1/notifications/certs/CERT-1', false],
+			'empty string'              => ['', false],
+			'no scheme'                 => ['api.paypal.com/v1/notifications/certs/CERT-1', false],
+			'outside cert endpoint'     => ['https://api.paypal.com/cert.pem', false],
+			'prefix without slash'      => ['https://api.paypal.com/v1/notifications/certs', false],
+			'dot segments'              => ['https://api.paypal.com/v1/notifications/certs/../../x', false],
+			'query string'              => ['https://api.paypal.com/v1/notifications/certs/CERT-1?a=1', false],
+			'empty query'               => ['https://api.paypal.com/v1/notifications/certs/CERT-1?', false],
+			'fragment'                  => ['https://api.paypal.com/v1/notifications/certs/CERT-1#a', false],
+			'user'                      => ['https://user@api.paypal.com/v1/notifications/certs/CERT-1', false],
+			'user and password'         => ['https://user:pass@api.paypal.com/v1/notifications/certs/CERT-1', false],
+			'explicit port'             => ['https://api.paypal.com:443/v1/notifications/certs/CERT-1', false],
 		];
 	}
 

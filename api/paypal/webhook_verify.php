@@ -28,6 +28,19 @@ class webhook_verify
 	 * The PAYPAL-AUTH-ALGO header is always "SHA256withRSA".
 	 */
 	private const PAYPAL_AUTH_ALGO = 'SHA256withRSA';
+	/**
+	 * Only PayPal's certificate endpoint may be fetched, to prevent arbitrary outbound requests.
+	 */
+	private const CERT_PATH_PREFIX = '/v1/notifications/certs/';
+	/**
+	 * PayPal certificates rotate rarely; cache them for 24h.
+	 */
+	private const CERT_CACHE_TTL = 86400;
+	/**
+	 * Keeps an unauthenticated request from holding the worker on a slow fetch.
+	 */
+	private const CERT_FETCH_TIMEOUT = 10;
+	private const HTTP_OK = 200;
 	/** @var cache_interface */
 	protected $cache;
 	/** @var config */
@@ -78,19 +91,13 @@ class webhook_verify
 			return false;
 		}
 
-		// The certificate MUST come from a paypal.com domain over HTTPS.
+		// The certificate MUST come from PayPal's certificate endpoint over HTTPS.
 		if (!$this->is_paypal_cert_url($headers['cert_url']))
 		{
 			return false;
 		}
 
-		$cert = $this->fetch_cert($headers['cert_url']);
-		if ($cert === false)
-		{
-			return false;
-		}
-
-		$public_key = openssl_pkey_get_public($cert);
+		$public_key = $this->get_public_key($headers['cert_url']);
 		if ($public_key === false)
 		{
 			return false;
@@ -119,7 +126,7 @@ class webhook_verify
 	}
 
 	/**
-	 * Ensure the certificate URL points to a genuine PayPal HTTPS host.
+	 * Ensure the certificate URL points to PayPal's certificate endpoint over HTTPS.
 	 *
 	 * @param string $url
 	 *
@@ -128,9 +135,30 @@ class webhook_verify
 	 */
 	private function is_paypal_cert_url(string $url): bool
 	{
+		// Each distinct URL triggers an outbound fetch and a cache entry, so reject any
+		// component that can vary without changing the certificate served, even when empty.
+		if (strpbrk($url, '?#') !== false)
+		{
+			return false;
+		}
+
 		$parts = parse_url($url);
 
-		if (empty($parts['scheme']) || empty($parts['host']) || $parts['scheme'] !== 'https')
+		if ($parts === false || empty($parts['scheme']) || empty($parts['host']) || empty($parts['path']) || $parts['scheme'] !== 'https')
+		{
+			return false;
+		}
+
+		foreach (['user', 'pass', 'port'] as $component)
+		{
+			if (isset($parts[$component]))
+			{
+				return false;
+			}
+		}
+
+		// cURL normalises dot segments, which would bypass the path prefix check.
+		if (strpos($parts['path'], self::CERT_PATH_PREFIX) !== 0 || strpos($parts['path'], '..') !== false)
 		{
 			return false;
 		}
@@ -141,14 +169,17 @@ class webhook_verify
 	}
 
 	/**
-	 * Fetch (and cache) the PayPal public certificate.
+	 * Fetch the PayPal certificate and return its public key.
+	 *
+	 * The certificate is cached only once parsed, so an error page served by a
+	 * PayPal host is never reused as a certificate.
 	 *
 	 * @param string $url
 	 *
-	 * @return string|false The certificate contents, or false on failure.
+	 * @return resource|\OpenSSLAsymmetricKey|false The public key, or false on failure.
 	 * @access private
 	 */
-	private function fetch_cert(string $url)
+	private function get_public_key(string $url)
 	{
 		// Non-cryptographic use: md5() only derives a deterministic, fixed-length
 		// cache key from the URL; it is not used for any security purpose.
@@ -157,7 +188,14 @@ class webhook_verify
 		$cached = $this->cache->get($cache_key);
 		if ($cached !== false)
 		{
-			return $cached;
+			$public_key = openssl_pkey_get_public($cached);
+			if ($public_key !== false)
+			{
+				return $public_key;
+			}
+
+			// Entries cached before parsing was enforced may hold a non-certificate body.
+			$this->cache->destroy($cache_key);
 		}
 
 		if (!function_exists('curl_init'))
@@ -165,18 +203,24 @@ class webhook_verify
 			return false;
 		}
 
-		$ch = $this->curl_init_secure($url);
+		$ch = $this->curl_init_secure($url, self::CERT_FETCH_TIMEOUT);
 		$cert = curl_exec($ch);
+		$http_code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
 		curl_close($ch);
 
-		if ($cert === false || $cert === '')
+		if ($cert === false || $cert === '' || $http_code !== self::HTTP_OK)
 		{
 			return false;
 		}
 
-		// PayPal certificates rotate rarely; cache for 24h.
-		$this->cache->put($cache_key, $cert, 86400);
+		$public_key = openssl_pkey_get_public($cert);
+		if ($public_key === false)
+		{
+			return false;
+		}
 
-		return $cert;
+		$this->cache->put($cache_key, $cert, self::CERT_CACHE_TTL);
+
+		return $public_key;
 	}
 }

@@ -17,6 +17,7 @@ and the releases are listed in reverse chronological order.
 - Fix: Prevent a PHP warning when logging a transaction for a deleted donor account in `actions/core.php`
 - Fix: Prevent stored XSS in the admin log from untrusted webhook data
 - Fix: Prevent anonymous webhook requests from flooding the admin log
+- Fix: Restrict the webhook certificate URL and cache only parsed certificates
 - Fix: Stop bundling `symfony/http-foundation`, which overrode the phpBB core version
 - Fix: Stop shipping the `composer/installers` plugin in the release package
 - Fix: Report disabled donations as unavailable instead of not authorised
