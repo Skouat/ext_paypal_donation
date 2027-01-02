@@ -25,6 +25,7 @@ and the releases are listed in reverse chronological order.
 - Fix: Enforce migration order to prevent a missing configuration setting error on fresh install
 - Fix: Stop reporting every failed transaction insert as a duplicate
 - Fix: Escape and truncate PayPal data in the transaction log
+- Fix: Validate the currency code of formatted amounts
 
 ## 4.0.3 - 2026-09-01
 - Fix: Property `auth` not found in overview_controller
