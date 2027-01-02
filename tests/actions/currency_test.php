@@ -84,6 +84,48 @@ class currency_test extends \phpbb_test_case
 		$this->assertSame('US$20.00', $this->currency->format_currency(20, 'USD', '$', true));
 	}
 
+	public function format_currency_code_data()
+	{
+		return [
+			'valid code unchanged'      => ['EUR', 'EUR'],
+			'lowercase code uppercased' => ['eur', 'EUR'],
+			'markup code dropped'       => ['<b>', ''],
+			'trailing newline rejected' => ["EUR\n", ''],
+			'too long code dropped'     => ['EURO', ''],
+			'empty code kept empty'     => ['', ''],
+		];
+	}
+
+	/**
+	 * @dataProvider format_currency_code_data
+	 */
+	public function test_format_currency_validates_code($input, $expected)
+	{
+		$this->locale->method('numfmt_create')->willReturn(null);
+		$this->locale->expects($this->once())
+			->method('numfmt_format_currency')
+			->with(null, 20, $expected)
+			->willReturn('20.00');
+
+		$this->assertSame('20.00', $this->currency->format_currency(20, $input, '', true));
+	}
+
+	public function test_format_currency_escapes_output()
+	{
+		$this->locale->method('numfmt_create')->willReturn(null);
+		$this->locale->method('numfmt_format_currency')->willReturn('<B>20.00 "x" &');
+
+		$this->assertSame('&lt;B&gt;20.00 &quot;x&quot; &amp;', $this->currency->format_currency(20, 'EUR', '', true));
+	}
+
+	public function test_format_currency_keeps_generic_sign()
+	{
+		$this->locale->method('numfmt_create')->willReturn(null);
+		$this->locale->method('numfmt_format_currency')->willReturn("20,00\u{a0}¤");
+
+		$this->assertSame("20,00\u{a0}¤", $this->currency->format_currency(20, '<b>', '', true));
+	}
+
 	public function test_build_currency_select_menu()
 	{
 		$items = [

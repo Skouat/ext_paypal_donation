@@ -22,6 +22,9 @@ use skouat\ppde\exception\transaction_exception;
  */
 class transactions extends main
 {
+	// Portable TEXT_UNI capacity (4000 on MSSQL and PostgreSQL).
+	public const TXN_ERRORS_MAX_LENGTH = 4000;
+
 	/**
 	 * Data for this entity
 	 *

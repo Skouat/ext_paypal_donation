@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<dataset>
+    <table name="phpbb_ppde_txn_log">
+        <column>transaction_id</column>
+        <column>txn_id</column>
+        <column>txn_type</column>
+        <column>payer_email</column>
+        <column>first_name</column>
+        <column>txn_errors</column>
+        <row>
+            <value>1</value>
+            <value>REST_RAW</value>
+            <value>ppde_rest_donation</value>
+            <value>a&amp;b&quot;c@example.com</value>
+            <value>&lt;b&gt;x&lt;/b&gt;</value>
+            <value></value>
+        </row>
+        <row>
+            <value>2</value>
+            <value>REST_ESCAPED</value>
+            <value>ppde_rest_refund</value>
+            <value>a&amp;amp;b@example.com</value>
+            <value>Rene</value>
+            <value></value>
+        </row>
+        <row>
+            <value>3</value>
+            <value>IPN_RAW</value>
+            <value>web_accept</value>
+            <value>x&amp;y@example.com</value>
+            <value>&lt;i&gt;</value>
+            <value></value>
+        </row>
+    </table>
+</dataset>

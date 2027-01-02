@@ -14,6 +14,9 @@ use phpbb\template\template;
 
 class currency
 {
+	// D modifier: $ must not match before a trailing newline.
+	public const ISO_CODE_PATTERN = '/^[A-Z]{3}$/D';
+
 	protected $entity;
 	protected $locale;
 	protected $operator;
@@ -107,7 +110,23 @@ class currency
 	}
 
 	/**
+	 * Check that a currency code is a strict uppercase ISO 4217 alphabetic code.
+	 *
+	 * @param string $iso_code
+	 *
+	 * @return bool
+	 * @access public
+	 */
+	public function is_valid_iso_code(string $iso_code): bool
+	{
+		return preg_match(self::ISO_CODE_PATTERN, $iso_code) === 1;
+	}
+
+	/**
 	 * Format currency value with the PHP intl extension.
+	 *
+	 * ICU inserts the code unvalidated, so an invalid code falls back to the
+	 * generic sign; the output is escaped as templates assign it raw.
 	 *
 	 * @param float  $value
 	 * @param string $currency_iso_code
@@ -119,7 +138,14 @@ class currency
 	 */
 	public function format_currency($value, $currency_iso_code, $currency_symbol, $on_left = true): string
 	{
-		return $this->locale->numfmt_format_currency($this->locale->numfmt_create(), $value, $currency_iso_code);
+		$currency_iso_code = strtoupper((string) $currency_iso_code);
+
+		if (!$this->is_valid_iso_code($currency_iso_code))
+		{
+			$currency_iso_code = '';
+		}
+
+		return utf8_htmlspecialchars($this->locale->numfmt_format_currency($this->locale->numfmt_create(), $value, $currency_iso_code));
 	}
 
 	/**
